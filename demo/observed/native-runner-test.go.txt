@@ -1,0 +1,20 @@
+package main
+
+import (
+    "context"
+    "os"
+    "path/filepath"
+    "testing"
+)
+
+func TestHistoricalJPPrefecture(t *testing.T) {
+    dir := os.Getenv("DEMO_SOURCES")
+    config := inputs{packageFields: packageFields{Ecosystem: "rubygems", Package: "concurrent-ruby", Manifest: "concurrent-ruby.gemspec"}, Lockfile: "Gemfile.lock", Command: []string{"env", "CI=true", "bundle", "exec", "rspec"}}
+    prepared := settings{Prepared: true, Image: os.Getenv("DEMO_IMAGE"), BuildSetup: "cp /opt/concurrent_ruby.jar lib/concurrent-ruby/concurrent/concurrent_ruby.jar"}
+    sources := sources{filepath.Join(dir, "base.tar"), filepath.Join(dir, "head.tar"), filepath.Join(dir, "before.tar")}
+    evidence, err := compare(context.Background(), config, prepared, sources)
+    if len(evidence.Base) != 1 || evidence.Base[0].Status != "pass" || err == nil || errorCode(err) != "unrecognized_output" {
+        t.Fatalf("unexpected result: %+v, %v", evidence, err)
+    }
+    t.Logf("native runner: base=%s candidate=%s (%s)", evidence.Base[0].Status, errorCode(err), err)
+}

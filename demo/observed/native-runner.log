@@ -1,0 +1,303 @@
+=== RUN   TestHistoricalJPPrefecture
+  Successfully built RubyGem
+  Name: concurrent-ruby
+  Version: 1.3.4
+  File: change.gem
+Successfully installed concurrent-ruby-1.3.4
+1 gem installed
+Resolving dependencies...
+Bundle complete! 13 Gemfile dependencies, 39 gems now installed.
+Use `bundle info [gemname]` to see where a bundled gem is installed.
+COMMITKIN_BUNDLE {"installed":"1f4bd11cbf5911592fc97d12a3a908c7b9698a69e17c7501d9a2b6a652bf98bc","dependencies":"a15aa5594aa4041409a8bf20e481c3105581a9e2904cf3b973d0cbcdad6eac94","artifact":"1f4bd11cbf5911592fc97d12a3a908c7b9698a69e17c7501d9a2b6a652bf98bc"}
+COMMITKIN_TEST_START
+-- create_table(:places)
+   -> 0.0739s
+
+JpPrefecture::Base
+  #jp_prefecture
+    カラム名の指定について
+      prefecture_code を指定した場合
+        prefecture_code のコードが変換できること
+      prefecture_id を指定した場合
+        prefecture_id のコードが変換できること
+    生成するメソッド名の指定について
+      prefecture_method を指定した場合
+        prefecture_method で結果が参照できること
+    都道府県の検索について
+      都道府県が見つかった場合
+        is expected to respond to #prefecture
+        is expected to be an instance of JpPrefecture::Prefecture
+        is expected to eq "北海道"
+      都道府県が見つからなかった場合
+        is expected to respond to #prefecture
+        is expected to be nil
+
+JpPrefecture::Config
+  #mapping_data
+    カスタマイズされたprefecture.ymlを使うとき
+      都道府県＋海外の数が48であること
+
+JpPrefecture
+  .included
+    is expected to respond to #jp_prefecture
+  include されていない
+    is expected not to respond to #jp_prefecture
+  .setup
+    is expected to eq 48
+
+JpPrefecture::Mapping
+  .data
+    都道府県の数が47であること
+
+JpPrefecture::Prefecture::Finder
+  #find
+    field に all_fields (すべての項目) を指定する
+      behaves like 都道府県が見つかる
+        is expected to eq "青森県"
+      behaves like 都道府県が見つからない
+        is expected to be nil
+    field に name (漢字表記) を指定する
+      behaves like 都道府県が見つかる
+        is expected to eq "北海道"
+      behaves like 都道府県が見つかる
+        is expected to eq "東京都"
+      behaves like 都道府県が見つかる
+        is expected to eq "京都府"
+      behaves like 都道府県が見つからない
+        is expected to be nil
+    field に name_e (英語表記) を指定する
+      behaves like 都道府県が見つかる
+        is expected to eq "北海道"
+      behaves like 都道府県が見つかる
+        is expected to eq "北海道"
+      behaves like 都道府県が見つかる
+        is expected to eq "北海道"
+      behaves like 都道府県が見つからない
+        is expected to be nil
+    field に name_r (ローマ字表記) を指定する
+      behaves like 都道府県が見つかる
+        is expected to eq "北海道"
+      behaves like 都道府県が見つかる
+        is expected to eq "北海道"
+      behaves like 都道府県が見つかる
+        is expected to eq "北海道"
+      behaves like 都道府県が見つからない
+        is expected to be nil
+    field に name_h (ひらがな表記) を指定する
+      behaves like 都道府県が見つかる
+        is expected to eq "北海道"
+      behaves like 都道府県が見つかる
+        is expected to eq "北海道"
+      behaves like 都道府県が見つからない
+        is expected to be nil
+    field に name_k (カタカナ表記) を指定する
+      behaves like 都道府県が見つかる
+        is expected to eq "北海道"
+      behaves like 都道府県が見つかる
+        is expected to eq "北海道"
+      behaves like 都道府県が見つからない
+        is expected to be nil
+    field に code (都道府県コード) を指定する
+      behaves like 都道府県が見つかる
+        is expected to eq "北海道"
+      behaves like 都道府県が見つかる
+        is expected to eq "北海道"
+      behaves like 都道府県が見つかる
+        is expected to eq "北海道"
+      behaves like 都道府県が見つからない
+        is expected to be nil
+      behaves like 都道府県が見つからない
+        is expected to be nil
+    field に zip (郵便番号) を指定する
+      behaves like 都道府県が見つかる
+        is expected to eq "北海道"
+      behaves like 都道府県が見つかる
+        is expected to eq "北海道"
+      behaves like 都道府県が見つからない
+        is expected to be nil
+      behaves like 都道府県が見つからない
+        is expected to be nil
+    field を指定しない
+      behaves like 都道府県が見つかる
+        is expected to eq "北海道"
+      behaves like 都道府県が見つかる
+        is expected to eq "北海道"
+      behaves like 都道府県が見つかる
+        is expected to eq "北海道"
+      behaves like 都道府県が見つからない
+        is expected to be nil
+      behaves like 都道府県が見つからない
+        is expected to be nil
+
+JpPrefecture::Prefecture
+  .build_by_code
+    都道府県が見つかる
+      is expected to be an instance of JpPrefecture::Prefecture
+      is expected to eq 1
+      is expected to eq "北海道"
+      is expected to eq "Hokkaido"
+      is expected to eq "Hokkaidō"
+      is expected to eq "ほっかいどう"
+      is expected to eq "ホッカイドウ"
+      is expected to eq [10000..70895, 400000..996509]
+      is expected to eq "北海道"
+      is expected to eq "道"
+    カスタマイズしたマッピング情報に定義されていない項目が存在する
+      is expected to be an instance of JpPrefecture::Prefecture
+      is expected to eq 1
+      is expected to be nil
+      is expected to be nil
+      is expected to be nil
+      is expected to be nil
+      is expected to be nil
+      is expected to be nil
+      is expected to be nil
+      is expected to be nil
+    都道府県が見つからない
+      is expected to be nil
+  .all
+    is expected to be an instance of JpPrefecture::Prefecture
+    都道府県の数が 47 であること
+  .find
+    引数に Integer を指定
+      is expected to have received find({:field=>nil, :value=>1}) 1 time
+    引数に Hash を指定
+      is expected to have received find({:field=>:code, :value=>1}) 1 time
+    引数に nil を指定
+      is expected to be nil
+
+JpPrefecture::ZipMapping
+  .data
+    都道府県の数が47であること
+
+Finished in 1.16 seconds (files took 0.92675 seconds to load)
+74 examples, 0 failures
+
+Lcov style coverage report generated for RSpec to coverage/lcov.info
+  Successfully built RubyGem
+  Name: concurrent-ruby
+  Version: 1.3.4
+  File: change.gem
+Successfully installed concurrent-ruby-1.3.4
+1 gem installed
+Resolving dependencies...
+Bundle complete! 13 Gemfile dependencies, 39 gems now installed.
+Use `bundle info [gemname]` to see where a bundled gem is installed.
+COMMITKIN_BUNDLE {"installed":"857ac04b8d5fd2c09bd3f91aff5259bd54066dc5cfc5dfa9c6c32dfd005c8bf3","dependencies":"a15aa5594aa4041409a8bf20e481c3105581a9e2904cf3b973d0cbcdad6eac94","artifact":"857ac04b8d5fd2c09bd3f91aff5259bd54066dc5cfc5dfa9c6c32dfd005c8bf3"}
+COMMITKIN_TEST_START
+
+An error occurred while loading ./spec/base_spec.rb.
+Failure/Error: require 'active_record'
+
+NameError:
+  uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:12:in `<module:LoggerThreadSafeLevel>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:9:in `<module:ActiveSupport>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:8:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_silence.rb:5:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger.rb:3:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support.rb:29:in `<top (required)>'
+# /usr/local/bundle/gems/activerecord-7.0.8.7/lib/active_record.rb:26:in `<top (required)>'
+# ./spec/spec_helper.rb:15:in `<top (required)>'
+# ./spec/base_spec.rb:3:in `<top (required)>'
+
+An error occurred while loading ./spec/config_spec.rb.
+Failure/Error: require 'active_record'
+
+NameError:
+  uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:12:in `<module:LoggerThreadSafeLevel>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:9:in `<module:ActiveSupport>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:8:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_silence.rb:5:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger.rb:3:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support.rb:29:in `<top (required)>'
+# /usr/local/bundle/gems/activerecord-7.0.8.7/lib/active_record.rb:26:in `<top (required)>'
+# ./spec/spec_helper.rb:15:in `<top (required)>'
+# ./spec/config_spec.rb:3:in `<top (required)>'
+
+An error occurred while loading ./spec/jp_prefecture_spec.rb.
+Failure/Error: require 'active_record'
+
+NameError:
+  uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:12:in `<module:LoggerThreadSafeLevel>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:9:in `<module:ActiveSupport>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:8:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_silence.rb:5:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger.rb:3:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support.rb:29:in `<top (required)>'
+# /usr/local/bundle/gems/activerecord-7.0.8.7/lib/active_record.rb:26:in `<top (required)>'
+# ./spec/spec_helper.rb:15:in `<top (required)>'
+# ./spec/jp_prefecture_spec.rb:3:in `<top (required)>'
+
+An error occurred while loading ./spec/mapping_spec.rb.
+Failure/Error: require 'active_record'
+
+NameError:
+  uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:12:in `<module:LoggerThreadSafeLevel>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:9:in `<module:ActiveSupport>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:8:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_silence.rb:5:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger.rb:3:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support.rb:29:in `<top (required)>'
+# /usr/local/bundle/gems/activerecord-7.0.8.7/lib/active_record.rb:26:in `<top (required)>'
+# ./spec/spec_helper.rb:15:in `<top (required)>'
+# ./spec/mapping_spec.rb:3:in `<top (required)>'
+
+An error occurred while loading ./spec/prefecture/finder_spec.rb.
+Failure/Error: require 'active_record'
+
+NameError:
+  uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:12:in `<module:LoggerThreadSafeLevel>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:9:in `<module:ActiveSupport>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:8:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_silence.rb:5:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger.rb:3:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support.rb:29:in `<top (required)>'
+# /usr/local/bundle/gems/activerecord-7.0.8.7/lib/active_record.rb:26:in `<top (required)>'
+# ./spec/spec_helper.rb:15:in `<top (required)>'
+# ./spec/prefecture/finder_spec.rb:3:in `<top (required)>'
+
+An error occurred while loading ./spec/prefecture_spec.rb.
+Failure/Error: require 'active_record'
+
+NameError:
+  uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:12:in `<module:LoggerThreadSafeLevel>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:9:in `<module:ActiveSupport>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:8:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_silence.rb:5:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger.rb:3:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support.rb:29:in `<top (required)>'
+# /usr/local/bundle/gems/activerecord-7.0.8.7/lib/active_record.rb:26:in `<top (required)>'
+# ./spec/spec_helper.rb:15:in `<top (required)>'
+# ./spec/prefecture_spec.rb:3:in `<top (required)>'
+
+An error occurred while loading ./spec/zip_mapping_spec.rb.
+Failure/Error: require 'active_record'
+
+NameError:
+  uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:12:in `<module:LoggerThreadSafeLevel>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:9:in `<module:ActiveSupport>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:8:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_silence.rb:5:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger.rb:3:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support.rb:29:in `<top (required)>'
+# /usr/local/bundle/gems/activerecord-7.0.8.7/lib/active_record.rb:26:in `<top (required)>'
+# ./spec/spec_helper.rb:15:in `<top (required)>'
+# ./spec/zip_mapping_spec.rb:3:in `<top (required)>'
+No examples found.
+
+Finished in 0.00016 seconds (files took 0.52628 seconds to load)
+0 examples, 0 failures, 7 errors occurred outside of examples
+
+Lcov style coverage report generated for RSpec to coverage/lcov.info
+Stopped processing SimpleCov as a previous error not related to SimpleCov has been detected
+    historical_jp_test.go:19: native runner: base=pass candidate=unrecognized_output (test command did not produce a recognized nonempty result)
+--- PASS: TestHistoricalJPPrefecture (30.35s)
+PASS
+ok  	github.com/commitkin/commitkin/runner	30.619s

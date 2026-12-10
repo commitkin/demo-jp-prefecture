@@ -1,0 +1,75 @@
+{
+  "platform": "linux/amd64",
+  "image": "sha256:dfea8508bd4f1ec03f8da65e5bdd92625599fefdf3551468ae2d694384c71b67",
+  "command": [
+    "bundle",
+    "exec",
+    "rspec"
+  ],
+  "attempts": {
+    "base": {
+      "producer": "044020f44b36930b863b930f3ee8fa1e9f750469",
+      "downstream": "ae5825932bd0ec73dd98d389bf7b4b7cf9197cc7",
+      "exit": 0,
+      "summary": "74 examples, 0 failures",
+      "load_errors": [],
+      "error": null,
+      "installed": "137c320309ad6cbf31d7dae46d8068d69147c6b34c857f59036fcb95fd3d3cdc",
+      "dependencies": "a15aa5594aa4041409a8bf20e481c3105581a9e2904cf3b973d0cbcdad6eac94",
+      "artifact": "137c320309ad6cbf31d7dae46d8068d69147c6b34c857f59036fcb95fd3d3cdc",
+      "logging_sha256": "dba564d6216edc13011e104a0afdb7dcb4bc6d03c8ba4adf9d81e980e06a812d"
+    },
+    "candidate-1": {
+      "producer": "9857ee40aff02516fd89a1be11169bfb8c38e136",
+      "downstream": "ae5825932bd0ec73dd98d389bf7b4b7cf9197cc7",
+      "exit": 1,
+      "summary": "0 examples, 0 failures, 7 errors occurred outside of examples",
+      "load_errors": [
+        "./spec/base_spec.rb",
+        "./spec/config_spec.rb",
+        "./spec/jp_prefecture_spec.rb",
+        "./spec/mapping_spec.rb",
+        "./spec/prefecture/finder_spec.rb",
+        "./spec/prefecture_spec.rb",
+        "./spec/zip_mapping_spec.rb"
+      ],
+      "error": "uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger",
+      "installed": "c880a5dfbf179e22bf326d89a362383ec398f0d452b9cba47a8520f7bf6a6cce",
+      "dependencies": "a15aa5594aa4041409a8bf20e481c3105581a9e2904cf3b973d0cbcdad6eac94",
+      "artifact": "c880a5dfbf179e22bf326d89a362383ec398f0d452b9cba47a8520f7bf6a6cce",
+      "logging_sha256": "1413ef4bb2286f9885a83c23c04ba40318391d8376b159daf782cce41e84ab58"
+    },
+    "candidate-2": {
+      "producer": "9857ee40aff02516fd89a1be11169bfb8c38e136",
+      "downstream": "ae5825932bd0ec73dd98d389bf7b4b7cf9197cc7",
+      "exit": 1,
+      "summary": "0 examples, 0 failures, 7 errors occurred outside of examples",
+      "load_errors": [
+        "./spec/base_spec.rb",
+        "./spec/config_spec.rb",
+        "./spec/jp_prefecture_spec.rb",
+        "./spec/mapping_spec.rb",
+        "./spec/prefecture/finder_spec.rb",
+        "./spec/prefecture_spec.rb",
+        "./spec/zip_mapping_spec.rb"
+      ],
+      "error": "uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger",
+      "installed": "c880a5dfbf179e22bf326d89a362383ec398f0d452b9cba47a8520f7bf6a6cce",
+      "dependencies": "a15aa5594aa4041409a8bf20e481c3105581a9e2904cf3b973d0cbcdad6eac94",
+      "artifact": "c880a5dfbf179e22bf326d89a362383ec398f0d452b9cba47a8520f7bf6a6cce",
+      "logging_sha256": "1413ef4bb2286f9885a83c23c04ba40318391d8376b159daf782cce41e84ab58"
+    },
+    "control": {
+      "producer": "9857ee40aff02516fd89a1be11169bfb8c38e136",
+      "downstream": "3feac61a67221f7659374c2ea0dd618cb253a5c1",
+      "exit": 0,
+      "summary": "74 examples, 0 failures",
+      "load_errors": [],
+      "error": null,
+      "installed": "c880a5dfbf179e22bf326d89a362383ec398f0d452b9cba47a8520f7bf6a6cce",
+      "dependencies": "a15aa5594aa4041409a8bf20e481c3105581a9e2904cf3b973d0cbcdad6eac94",
+      "artifact": "c880a5dfbf179e22bf326d89a362383ec398f0d452b9cba47a8520f7bf6a6cce",
+      "logging_sha256": "1413ef4bb2286f9885a83c23c04ba40318391d8376b159daf782cce41e84ab58"
+    }
+  }
+}

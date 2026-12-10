@@ -1,0 +1,12 @@
+diff --git a/spec/spec_helper.rb b/spec/spec_helper.rb
+index a30400b..969140f 100644
+--- a/spec/spec_helper.rb
++++ b/spec/spec_helper.rb
+@@ -12,6 +12,7 @@ if ENV['CI']
+ end
+ 
+ require 'jp_prefecture'
++require 'logger'
+ require 'active_record'
+ 
+ RSpec.configure do |config|

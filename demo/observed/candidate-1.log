@@ -1,0 +1,120 @@
+Successfully installed concurrent-ruby-1.3.4
+1 gem installed
+Resolving dependencies...
+Bundle complete! 13 Gemfile dependencies, 39 gems now installed.
+Use `bundle info [gemname]` to see where a bundled gem is installed.
+REPLAY_SOURCE {"version":"1.3.4","file":"/tmp/commitkin-gem-20261210-1-r6h2jx/gems/concurrent-ruby-1.3.4/lib/concurrent-ruby/concurrent/concern/logging.rb","sha256":"1413ef4bb2286f9885a83c23c04ba40318391d8376b159daf782cce41e84ab58"}
+COMMITKIN_BUNDLE {"installed":"c880a5dfbf179e22bf326d89a362383ec398f0d452b9cba47a8520f7bf6a6cce","dependencies":"a15aa5594aa4041409a8bf20e481c3105581a9e2904cf3b973d0cbcdad6eac94","artifact":"c880a5dfbf179e22bf326d89a362383ec398f0d452b9cba47a8520f7bf6a6cce"}
+COMMITKIN_TEST_START
+
+An error occurred while loading ./spec/base_spec.rb.
+Failure/Error: require 'active_record'
+
+NameError:
+  uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:12:in `<module:LoggerThreadSafeLevel>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:9:in `<module:ActiveSupport>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:8:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_silence.rb:5:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger.rb:3:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support.rb:29:in `<top (required)>'
+# /usr/local/bundle/gems/activerecord-7.0.8.7/lib/active_record.rb:26:in `<top (required)>'
+# ./spec/spec_helper.rb:15:in `<top (required)>'
+# ./spec/base_spec.rb:3:in `<top (required)>'
+
+An error occurred while loading ./spec/config_spec.rb.
+Failure/Error: require 'active_record'
+
+NameError:
+  uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:12:in `<module:LoggerThreadSafeLevel>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:9:in `<module:ActiveSupport>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:8:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_silence.rb:5:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger.rb:3:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support.rb:29:in `<top (required)>'
+# /usr/local/bundle/gems/activerecord-7.0.8.7/lib/active_record.rb:26:in `<top (required)>'
+# ./spec/spec_helper.rb:15:in `<top (required)>'
+# ./spec/config_spec.rb:3:in `<top (required)>'
+
+An error occurred while loading ./spec/jp_prefecture_spec.rb.
+Failure/Error: require 'active_record'
+
+NameError:
+  uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:12:in `<module:LoggerThreadSafeLevel>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:9:in `<module:ActiveSupport>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:8:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_silence.rb:5:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger.rb:3:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support.rb:29:in `<top (required)>'
+# /usr/local/bundle/gems/activerecord-7.0.8.7/lib/active_record.rb:26:in `<top (required)>'
+# ./spec/spec_helper.rb:15:in `<top (required)>'
+# ./spec/jp_prefecture_spec.rb:3:in `<top (required)>'
+
+An error occurred while loading ./spec/mapping_spec.rb.
+Failure/Error: require 'active_record'
+
+NameError:
+  uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:12:in `<module:LoggerThreadSafeLevel>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:9:in `<module:ActiveSupport>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:8:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_silence.rb:5:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger.rb:3:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support.rb:29:in `<top (required)>'
+# /usr/local/bundle/gems/activerecord-7.0.8.7/lib/active_record.rb:26:in `<top (required)>'
+# ./spec/spec_helper.rb:15:in `<top (required)>'
+# ./spec/mapping_spec.rb:3:in `<top (required)>'
+
+An error occurred while loading ./spec/prefecture/finder_spec.rb.
+Failure/Error: require 'active_record'
+
+NameError:
+  uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:12:in `<module:LoggerThreadSafeLevel>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:9:in `<module:ActiveSupport>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:8:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_silence.rb:5:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger.rb:3:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support.rb:29:in `<top (required)>'
+# /usr/local/bundle/gems/activerecord-7.0.8.7/lib/active_record.rb:26:in `<top (required)>'
+# ./spec/spec_helper.rb:15:in `<top (required)>'
+# ./spec/prefecture/finder_spec.rb:3:in `<top (required)>'
+
+An error occurred while loading ./spec/prefecture_spec.rb.
+Failure/Error: require 'active_record'
+
+NameError:
+  uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:12:in `<module:LoggerThreadSafeLevel>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:9:in `<module:ActiveSupport>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:8:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_silence.rb:5:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger.rb:3:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support.rb:29:in `<top (required)>'
+# /usr/local/bundle/gems/activerecord-7.0.8.7/lib/active_record.rb:26:in `<top (required)>'
+# ./spec/spec_helper.rb:15:in `<top (required)>'
+# ./spec/prefecture_spec.rb:3:in `<top (required)>'
+
+An error occurred while loading ./spec/zip_mapping_spec.rb.
+Failure/Error: require 'active_record'
+
+NameError:
+  uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:12:in `<module:LoggerThreadSafeLevel>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:9:in `<module:ActiveSupport>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_thread_safe_level.rb:8:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger_silence.rb:5:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support/logger.rb:3:in `<top (required)>'
+# /usr/local/bundle/gems/activesupport-7.0.8.7/lib/active_support.rb:29:in `<top (required)>'
+# /usr/local/bundle/gems/activerecord-7.0.8.7/lib/active_record.rb:26:in `<top (required)>'
+# ./spec/spec_helper.rb:15:in `<top (required)>'
+# ./spec/zip_mapping_spec.rb:3:in `<top (required)>'
+No examples found.
+
+Finished in 0.00016 seconds (files took 0.53732 seconds to load)
+0 examples, 0 failures, 7 errors occurred outside of examples
+
+Lcov style coverage report generated for RSpec to coverage/lcov.info
+Stopped processing SimpleCov as a previous error not related to SimpleCov has been detected

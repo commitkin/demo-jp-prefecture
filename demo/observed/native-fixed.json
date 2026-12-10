@@ -1,0 +1,75 @@
+{
+  "commitkin": "886ebbb5db56ed00b958a4e56073859cc0b75588",
+  "rspec_summaries": [
+    "74 examples, 0 failures",
+    "0 examples, 0 failures, 7 errors occurred outside of examples",
+    "0 examples, 0 failures, 7 errors occurred outside of examples",
+    "74 examples, 0 failures",
+    "74 examples, 0 failures"
+  ],
+  "failed_spec_files": [
+    "./spec/base_spec.rb",
+    "./spec/config_spec.rb",
+    "./spec/jp_prefecture_spec.rb",
+    "./spec/mapping_spec.rb",
+    "./spec/prefecture/finder_spec.rb",
+    "./spec/prefecture_spec.rb",
+    "./spec/zip_mapping_spec.rb"
+  ],
+  "comparisons": {
+    "affected": {
+      "verdict": "regression",
+      "reason": "candidate_failed",
+      "evidence": {
+        "base": [
+          {
+            "artifact": "ba20b030321181cb3761e805d1fe2e8933157457449253dd4c2b9671588cbed8",
+            "installed": "ba20b030321181cb3761e805d1fe2e8933157457449253dd4c2b9671588cbed8",
+            "dependencies": "a15aa5594aa4041409a8bf20e481c3105581a9e2904cf3b973d0cbcdad6eac94",
+            "status": "pass"
+          }
+        ],
+        "candidate": [
+          {
+            "artifact": "957ae832282eebe47ac0587679cb933b8c454ac64b6e9442ebb588a11f9b53e3",
+            "installed": "957ae832282eebe47ac0587679cb933b8c454ac64b6e9442ebb588a11f9b53e3",
+            "dependencies": "a15aa5594aa4041409a8bf20e481c3105581a9e2904cf3b973d0cbcdad6eac94",
+            "status": "fail",
+            "failure": "An error occurred while loading ./spec/base_spec.rb. Failure/Error: require 'active_record' NameError: uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger | An error occurred while loading ./spec/config_spec.rb. Failure/Error: require 'active_record' NameError: uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger | An error occurred while loading ./spec/jp_prefecture_spec.rb. Failure/Error: require 'active_record' NameError: uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger | An error occurred while loading ./spec/mapping_spec.rb. Failure/Error: require 'active_record' NameError: uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger | An error occurred while loading ./spec/prefecture/finder_spec.rb. Failure/Error: require 'active_record' NameError: uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger | An error [ab42bfc7ea965374ea52c4f1ef817aecad474eaf7429930ebc9e8a6391da4d64]"
+          },
+          {
+            "artifact": "957ae832282eebe47ac0587679cb933b8c454ac64b6e9442ebb588a11f9b53e3",
+            "installed": "957ae832282eebe47ac0587679cb933b8c454ac64b6e9442ebb588a11f9b53e3",
+            "dependencies": "a15aa5594aa4041409a8bf20e481c3105581a9e2904cf3b973d0cbcdad6eac94",
+            "status": "fail",
+            "failure": "An error occurred while loading ./spec/base_spec.rb. Failure/Error: require 'active_record' NameError: uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger | An error occurred while loading ./spec/config_spec.rb. Failure/Error: require 'active_record' NameError: uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger | An error occurred while loading ./spec/jp_prefecture_spec.rb. Failure/Error: require 'active_record' NameError: uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger | An error occurred while loading ./spec/mapping_spec.rb. Failure/Error: require 'active_record' NameError: uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger | An error occurred while loading ./spec/prefecture/finder_spec.rb. Failure/Error: require 'active_record' NameError: uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger | An error [ab42bfc7ea965374ea52c4f1ef817aecad474eaf7429930ebc9e8a6391da4d64]"
+          }
+        ],
+        "seconds": 181
+      }
+    },
+    "logger_fixed": {
+      "verdict": "pass",
+      "reason": "",
+      "evidence": {
+        "base": [
+          {
+            "artifact": "faebd0e949834dfdf1ae558eb73a6e8aba520d7fa64a047a155966f11307846d",
+            "installed": "faebd0e949834dfdf1ae558eb73a6e8aba520d7fa64a047a155966f11307846d",
+            "dependencies": "a15aa5594aa4041409a8bf20e481c3105581a9e2904cf3b973d0cbcdad6eac94",
+            "status": "pass"
+          }
+        ],
+        "candidate": [
+          {
+            "artifact": "41872d55d15a8ee830e33bbca8d5adf12004ec5389f68fda8518372c063dc1e9",
+            "installed": "41872d55d15a8ee830e33bbca8d5adf12004ec5389f68fda8518372c063dc1e9",
+            "dependencies": "a15aa5594aa4041409a8bf20e481c3105581a9e2904cf3b973d0cbcdad6eac94",
+            "status": "pass"
+          }
+        ],
+        "seconds": 141
+      }
+    }
+  }
+}

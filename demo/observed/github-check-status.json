@@ -1,0 +1,17 @@
+{
+  "captured_at": "2026-12-10T21:42:02Z",
+  "app": {
+    "id": 2043789,
+    "slug": "commitkin",
+    "html_url": "https://github.com/apps/commitkin"
+  },
+  "pull_request": {
+    "url": "https://github.com/commitkin/demo-concurrent-ruby/pull/1",
+    "head": "42f90bd6bfc5af9db51697e9fb14abe51d70e26c",
+    "base": "d0cd2bf4b7ba4804b3ec753f7a00dda87a6ab1b7"
+  },
+  "check_runs_response": {
+    "total_count": 0,
+    "check_runs": []
+  }
+}

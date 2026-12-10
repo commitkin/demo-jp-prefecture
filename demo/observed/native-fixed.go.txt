@@ -1,0 +1,30 @@
+package main
+
+import (
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+func TestHistoricalJPPrefecture(t *testing.T) {
+	dir := os.Getenv("DEMO_SOURCES")
+	config := inputs{packageFields: packageFields{Ecosystem: "rubygems", Package: "concurrent-ruby", Manifest: "concurrent-ruby.gemspec"}, Lockfile: "Gemfile.lock", Command: []string{"bundle", "exec", "rspec"}}
+	prepared := settings{Prepared: true, Image: os.Getenv("DEMO_IMAGE"), BuildSetup: "cp /opt/concurrent_ruby.jar lib/concurrent-ruby/concurrent/concurrent_ruby.jar"}
+	for _, tc := range []struct{ consumer, verdict string }{{"before", "regression"}, {"fixed", "pass"}} {
+		t.Run(tc.consumer, func(t *testing.T) {
+			snapshots := sources{filepath.Join(dir, "base.tar"), filepath.Join(dir, "head.tar"), filepath.Join(dir, tc.consumer+".tar")}
+			e, err := compare(t.Context(), config, prepared, snapshots)
+			v, reason := e.verdict()
+			raw, _ := json.Marshal(e)
+			t.Logf("native verdict=%s reason=%s evidence=%s", v, reason, raw)
+			if err != nil || v != tc.verdict || len(e.Base) != 1 || e.Base[0].Status != "pass" {
+				t.Fatal("unexpected comparison", err, v)
+			}
+			if tc.consumer == "before" && (len(e.Candidate) != 2 || !strings.Contains(e.Candidate[0].Failure, "ActiveSupport::LoggerThreadSafeLevel::Logger") || e.Candidate[0].Failure != e.Candidate[1].Failure) {
+				t.Fatal("expected two matching candidate logger failures")
+			}
+		})
+	}
+}

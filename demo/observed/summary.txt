@@ -1,0 +1,18 @@
+base         exit 0   74 examples, 0 failures
+candidate-1  exit 1   0 examples, 0 failures, 7 errors occurred outside of examples
+candidate-2  exit 1   0 examples, 0 failures, 7 errors occurred outside of examples
+control      exit 0   74 examples, 0 failures
+Verified the expected four outcomes and a common dependency fingerprint.
+An error occurred while loading ./spec/base_spec.rb.
+Failure/Error: require 'active_record'
+
+NameError:
+  uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+Original runner before PR #32:
+    historical_jp_test.go:19: native runner: base=pass candidate=unrecognized_output (test command did not produce a recognized nonempty result)
+
+Fixed native runner, PR #32 at 886ebbb:
+  affected downstream: base passed 74, candidate failed twice with the same seven load errors; verdict regression / candidate_failed.
+  logger-fixed downstream: base and candidate each passed 74; verdict pass.
+  All five attempts selected the built gem and matched on other dependencies.
+  See native-fixed.log and native-fixed.json for the native execution.
