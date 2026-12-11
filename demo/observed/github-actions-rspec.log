@@ -1,0 +1,48 @@
+Selected lines from the downstream GitHub Actions job
+https://github.com/commitkin/demo-jp-prefecture/actions/runs/48690818577/job/149665428243
+
+74 examples, 0 failures
+An error occurred while loading ./spec/base_spec.rb.
+Failure/Error: require 'active_record'
+uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+An error occurred while loading ./spec/config_spec.rb.
+Failure/Error: require 'active_record'
+uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+An error occurred while loading ./spec/jp_prefecture_spec.rb.
+Failure/Error: require 'active_record'
+uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+An error occurred while loading ./spec/mapping_spec.rb.
+Failure/Error: require 'active_record'
+uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+An error occurred while loading ./spec/prefecture/finder_spec.rb.
+Failure/Error: require 'active_record'
+uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+An error occurred while loading ./spec/prefecture_spec.rb.
+Failure/Error: require 'active_record'
+uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+An error occurred while loading ./spec/zip_mapping_spec.rb.
+Failure/Error: require 'active_record'
+uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+0 examples, 0 failures, 7 errors occurred outside of examples
+An error occurred while loading ./spec/base_spec.rb.
+Failure/Error: require 'active_record'
+uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+An error occurred while loading ./spec/config_spec.rb.
+Failure/Error: require 'active_record'
+uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+An error occurred while loading ./spec/jp_prefecture_spec.rb.
+Failure/Error: require 'active_record'
+uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+An error occurred while loading ./spec/mapping_spec.rb.
+Failure/Error: require 'active_record'
+uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+An error occurred while loading ./spec/prefecture/finder_spec.rb.
+Failure/Error: require 'active_record'
+uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+An error occurred while loading ./spec/prefecture_spec.rb.
+Failure/Error: require 'active_record'
+uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+An error occurred while loading ./spec/zip_mapping_spec.rb.
+Failure/Error: require 'active_record'
+uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger
+0 examples, 0 failures, 7 errors occurred outside of examples

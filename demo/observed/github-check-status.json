@@ -1,17 +1,46 @@
 {
-  "captured_at": "2026-12-10T21:42:02Z",
+  "captured_at": "2026-12-11T01:32:33.419728+00:00",
   "app": {
     "id": 2043789,
     "slug": "commitkin",
-    "html_url": "https://github.com/apps/commitkin"
+    "url": "https://github.com/apps/commitkin"
   },
   "pull_request": {
     "url": "https://github.com/commitkin/demo-concurrent-ruby/pull/1",
+    "base": "d0cd2bf4b7ba4804b3ec753f7a00dda87a6ab1b7",
     "head": "42f90bd6bfc5af9db51697e9fb14abe51d70e26c",
-    "base": "d0cd2bf4b7ba4804b3ec753f7a00dda87a6ab1b7"
+    "merge": "1036cd119e24a52fbc8c6d85ed2c0f9a80d14b21"
   },
-  "check_runs_response": {
-    "total_count": 0,
-    "check_runs": []
-  }
+  "check": {
+    "id": 149665410809,
+    "name": "Commitkin / downstream compatibility",
+    "status": "completed",
+    "conclusion": "failure",
+    "head_sha": "42f90bd6bfc5af9db51697e9fb14abe51d70e26c",
+    "output": {
+      "title": "Commitkin / downstream compatibility",
+      "summary": "A consumer passed on the base and produced a repeatable test or compiler failure on the proposed merge.",
+      "text": null,
+      "annotations_count": 0,
+      "annotations_url": "https://api.github.com/repos/commitkin/demo-concurrent-ruby/check-runs/149665410809/annotations"
+    },
+    "completed_at": "2026-12-11T01:32:02Z"
+  },
+  "public_links": {
+    "check": "https://github.com/commitkin/demo-concurrent-ruby/pull/1/checks?check_run_id=149665410809",
+    "check_api": "https://api.github.com/repos/commitkin/demo-concurrent-ruby/check-runs/149665410809",
+    "logs": "https://github.com/commitkin/demo-jp-prefecture/actions/runs/48690818577/job/149665428243",
+    "verification": "https://github.com/commitkin/demo-jp-prefecture/actions/runs/48690656713",
+    "consumer": "0c0fe7070c028816b1f2d78bcc1e4c68a00b05fa",
+    "merge": "1036cd119e24a52fbc8c6d85ed2c0f9a80d14b21",
+    "digest": "fff37746cbbbe86f85a6caa58499daed44b7509e4028b9d0d69591384cf9d093"
+  },
+  "verification_run_id": 48690656713,
+  "comparison_run_id": 48690818577,
+  "published_runner_sha256": "fff37746cbbbe86f85a6caa58499daed44b7509e4028b9d0d69591384cf9d093",
+  "rspec_summaries": [
+    "74 examples, 0 failures",
+    "0 examples, 0 failures, 7 errors occurred outside of examples",
+    "0 examples, 0 failures, 7 errors occurred outside of examples"
+  ]
 }
