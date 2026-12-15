@@ -42,25 +42,17 @@ jobs:
       COMMITKIN_RUST_POSTGRES: ""
       COMMITKIN_RUST_SETUP: ""
       COMMITKIN_RUST_BUILD_SETUP: ""
-      COMMITKIN_RUBYGEMS_PREPARED: "true"
+      COMMITKIN_RUBYGEMS_IMAGE: ruby:3.2.5-bookworm@sha256:3fbd1ad7ccbc28352d7aae0f13986b15ee82b4f3335c1da047d7b7a790848544
+      COMMITKIN_RUBYGEMS_PREPARED: "false"
       COMMITKIN_RUBYGEMS_POSTGRES: ""
       COMMITKIN_RUBYGEMS_SETUP: ""
-      COMMITKIN_RUBYGEMS_BUILD_SETUP: cp /opt/concurrent_ruby.jar lib/concurrent-ruby/concurrent/concurrent_ruby.jar
+      COMMITKIN_RUBYGEMS_BUILD_SETUP: |-
+        cp /opt/concurrent_ruby.jar lib/concurrent-ruby/concurrent/concurrent_ruby.jar
+        sed -i '1i ENV["SOURCE_DATE_EPOCH"] = "1796938454"
+          s/Time\.now\.strftime/Gem.source_date_epoch.utc.strftime/' concurrent-ruby.gemspec
       COMMITKIN_BINARY_SHA256: dfabe0bb8e047bace9502256c53a85b44569145f65c52b1cec4f3a63148eeee9
     steps:
-      - name: Build the historical Ruby test image
-        id: runtime
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir "$RUNNER_TEMP/consumer-runtime"
-          curl --fail --silent --show-error --location "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/archive/$GITHUB_SHA.tar.gz" |
-            tar -xz --strip-components=1 -C "$RUNNER_TEMP/consumer-runtime"
-          docker build --network none --iidfile "$RUNNER_TEMP/image-id" "$RUNNER_TEMP/consumer-runtime/replay"
-          echo "image=$(cat "$RUNNER_TEMP/image-id")" >> "$GITHUB_OUTPUT"
       - name: Run downstream tests
-        env:
-          COMMITKIN_RUBYGEMS_IMAGE: ${{ steps.runtime.outputs.image }}
         shell: bash
         run: |
           set -euo pipefail
