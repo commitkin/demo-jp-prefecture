@@ -46,7 +46,7 @@ jobs:
       COMMITKIN_RUBYGEMS_POSTGRES: ""
       COMMITKIN_RUBYGEMS_SETUP: ""
       COMMITKIN_RUBYGEMS_BUILD_SETUP: cp /opt/concurrent_ruby.jar lib/concurrent-ruby/concurrent/concurrent_ruby.jar
-      COMMITKIN_BINARY_SHA256: fff37746cbbbe86f85a6caa58499daed44b7509e4028b9d0d69591384cf9d093
+      COMMITKIN_BINARY_SHA256: dfabe0bb8e047bace9502256c53a85b44569145f65c52b1cec4f3a63148eeee9
     steps:
       - name: Build the historical Ruby test image
         id: runtime
