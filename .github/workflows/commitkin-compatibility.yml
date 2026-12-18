@@ -50,7 +50,7 @@ jobs:
         cp /opt/concurrent_ruby.jar lib/concurrent-ruby/concurrent/concurrent_ruby.jar
         sed -i '1i ENV["SOURCE_DATE_EPOCH"] = "1796938454"
           s/Time\.now\.strftime/Gem.source_date_epoch.utc.strftime/' concurrent-ruby.gemspec
-      COMMITKIN_BINARY_SHA256: dfabe0bb8e047bace9502256c53a85b44569145f65c52b1cec4f3a63148eeee9
+      COMMITKIN_BINARY_SHA256: 8f25de314bd5b691a9bcc72fa2a977071c0e656a4e548a369476e5d92842ec99
     steps:
       - name: Run downstream tests
         shell: bash
